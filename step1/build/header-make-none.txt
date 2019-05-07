@@ -1,0 +1,14 @@
+Subject: treewide: Add SPDX license identifier
+From:
+Date:
+
+Add SPDX license identifiers to all Make/Kconfig files which:
+
+ - Have no license information of any form
+
+These files fall under the project license, GPL v2 only. The resulting SPDX
+license identifier is:
+
+$SPDXID
+
+Signed-off-by:
