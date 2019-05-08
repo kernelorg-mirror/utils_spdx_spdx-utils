@@ -731,6 +731,14 @@ class scanentry(object):
             return None
         return ' */\n'
 
+    def can_drop(self, l, i):
+        if not self.exclude_from_boilerplate(l, i):
+            # Protect copyright notices
+            if not self.line_has_copyright(i, l):
+                if not self.line_has_author(i, l):
+                    return True
+        return False
+
     def make_patch(self, args, replace, striponly):
         if self.exclude_file():
             return 0
@@ -803,11 +811,12 @@ class scanentry(object):
                 # HACK
                 if self.stop_boilerplate(l, i, args):
                     stop_bp = True
+
                 if not stop_bp and self.line_is_boilerplate(i, args):
                     if not start_bp:
                         start_bp = True
                         ls = l.strip()
-                        if ls.startswith('/*'):
+                        if ls.startswith('/*') and self.can_drop(l, i):
                             if ls.endswith('*/'):
                                 continue
                             j += 1
